@@ -17,6 +17,14 @@
     color="#591C00"
   ></a-box>
 
+  <a-assets timeout="10000">
+    <a-asset-item id="chair-glb" src="models/chair.glb"></a-asset-item>
+  </a-assets>
+
+  <a-entity position="0 0 -9">
+  <a-gltf-model src="#chair-glb"></a-gltf-model>
+</a-entity>
+
   <a-box
     width="1"
     height="1"
