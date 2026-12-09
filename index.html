@@ -20,9 +20,29 @@
     Murs de 0.2 m d'épaisseur.
   -->
 
-  <a-entity position="0 0 -3" scale="2.5 2.5 2.5">
-  <a-gltf-model src="#Chair-glb"></a-gltf-model>
-</a-entity>
+  <!--
+    Chaises (échelle 1.4 ≈ 0.85 m de haut). Le a-gltf-model est décalé de "0.167 0 -0.157"
+    pour que le centre de la chaise soit sur la position de l'entité (le modèle a son origine dans un coin).
+    Rotation 0 = la chaise regarde vers -z (vers le prof, au fond).
+  -->
+
+  <!-- Chaise du prof (côté mur du fond, tournée vers les élèves) : bureau du prof prévu vers z = -5.8 -->
+  <a-entity position="0 0 -6.4" rotation="0 180 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+
+  <!-- Chaises élèves : 4 rangées × 3 colonnes (x = -2.6, 0, 2.6).
+       Bureaux élèves prévus juste devant chaque chaise, à z - 0.6 (rangées de bureaux : z = -4.2, -2.7, -1.2, 0.3) -->
+  <a-entity position="-2.6 0 -3.6" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="0 0 -3.6" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="2.6 0 -3.6" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="-2.6 0 -2.1" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="0 0 -2.1" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="2.6 0 -2.1" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="-2.6 0 -0.6" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="0 0 -0.6" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="2.6 0 -0.6" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="-2.6 0 0.9" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="0 0 0.9" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="2.6 0 0.9" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
 
   <!-- Mur droit -->
   <a-box
@@ -60,38 +80,38 @@
     color="#591C00"
   ></a-box>
 
-  <!-- Mur de devant, avec une fenêtre de 2 m × 1.2 m (allège à 1 m du sol) -->
+  <!-- Mur de devant, avec une fenêtre de 1.5 m × 1 m (allège à 1.1 m du sol) -->
   <a-box
-    width="3.2"
+    width="3.45"
     height="3"
     depth="0.2"
-    position="2.6 1.5 2.1"
+    position="2.475 1.5 2.1"
     color="#591C00"
   ></a-box>
 
   <a-box
-    width="3.2"
+    width="3.45"
     height="3"
     depth="0.2"
-    position="-2.6 1.5 2.1"
+    position="-2.475 1.5 2.1"
     color="#591C00"
   ></a-box>
 
   <!-- Sous la fenêtre -->
   <a-box
-    width="2"
-    height="1"
+    width="1.5"
+    height="1.1"
     depth="0.2"
-    position="0 0.5 2.1"
+    position="0 0.55 2.1"
     color="#591C00"
   ></a-box>
 
   <!-- Au-dessus de la fenêtre -->
   <a-box
-    width="2"
-    height="0.8"
+    width="1.5"
+    height="0.9"
     depth="0.2"
-    position="0 2.6 2.1"
+    position="0 2.55 2.1"
     color="#591C00"
   ></a-box>
 
