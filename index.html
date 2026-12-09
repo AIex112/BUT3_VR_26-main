@@ -21,28 +21,25 @@
   -->
 
   <!--
-    Chaises (échelle 1.4 ≈ 0.85 m de haut). Le a-gltf-model est décalé de "0.167 0 -0.157"
+    Chaises (échelle 2). Le a-gltf-model est décalé de "0.167 0 -0.157"
     pour que le centre de la chaise soit sur la position de l'entité (le modèle a son origine dans un coin).
     Rotation 0 = la chaise regarde vers -z (vers le prof, au fond).
   -->
 
   <!-- Chaise du prof (côté mur du fond, tournée vers les élèves) : bureau du prof prévu vers z = -5.8 -->
-  <a-entity position="0 0 -6.4" rotation="0 180 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="0 0 -6.4" rotation="0 180 0" scale="2 2 2"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
 
-  <!-- Chaises élèves : 4 rangées × 3 colonnes (x = -2.6, 0, 2.6).
-       Bureaux élèves prévus juste devant chaque chaise, à z - 0.6 (rangées de bureaux : z = -4.2, -2.7, -1.2, 0.3) -->
-  <a-entity position="-2.6 0 -3.6" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
-  <a-entity position="0 0 -3.6" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
-  <a-entity position="2.6 0 -3.6" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
-  <a-entity position="-2.6 0 -2.1" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
-  <a-entity position="0 0 -2.1" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
-  <a-entity position="2.6 0 -2.1" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
-  <a-entity position="-2.6 0 -0.6" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
-  <a-entity position="0 0 -0.6" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
-  <a-entity position="2.6 0 -0.6" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
-  <a-entity position="-2.6 0 0.9" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
-  <a-entity position="0 0 0.9" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
-  <a-entity position="2.6 0 0.9" rotation="0 0 0" scale="1.4 1.4 1.4"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <!-- Chaises élèves : 3 rangées × 3 colonnes (x = -2.6, 0, 2.6).
+       Bureaux élèves prévus juste devant chaque chaise, à z - 0.6 (rangées de bureaux : z = -4.2, -2.7, -1.2) -->
+  <a-entity position="-2.6 0 -3.6" rotation="0 0 0" scale="2 2 2"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="0 0 -3.6" rotation="0 0 0" scale="2 2 2"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="2.6 0 -3.6" rotation="0 0 0" scale="2 2 2"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="-2.6 0 -2.1" rotation="0 0 0" scale="2 2 2"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="0 0 -2.1" rotation="0 0 0" scale="2 2 2"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="2.6 0 -2.1" rotation="0 0 0" scale="2 2 2"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="-2.6 0 -0.6" rotation="0 0 0" scale="2 2 2"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="0 0 -0.6" rotation="0 0 0" scale="2 2 2"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
+  <a-entity position="2.6 0 -0.6" rotation="0 0 0" scale="2 2 2"><a-gltf-model src="#Chair-glb" position="0.167 0 -0.157"></a-gltf-model></a-entity>
 
   <!-- Mur droit -->
   <a-box
