@@ -29,6 +29,60 @@
     Rotation 0 : le PC est tourné vers +z, la chaise regarde vers +z.
   -->
 
+  <!--
+    LUMIÈRES
+    Dès qu'on ajoute une lumière, A-Frame retire ses lumières par défaut :
+    on garde donc une lumière ambiante douce pour que rien ne soit tout noir.
+  -->
+  <a-entity light="type: ambient; color: #FFFFFF; intensity: 0.5"></a-entity>
+
+  <!--
+    Lampes du plafond (6) : un fil + un abat-jour en cône lumineux + une lumière spot tournée vers le bas.
+    Pour régler : "intensity" du spot (force), "angle" (largeur du cône de lumière), "distance" (portée).
+  -->
+  <a-entity position="-2 0 -7.5">
+    <a-cylinder position="0 2.92 0" radius="0.01" height="0.16" color="#222222"></a-cylinder>
+    <a-cone position="0 2.7 0" radius-bottom="0.3" radius-top="0.08" height="0.3" open-ended="true"
+      material="color: #FFE9B0; emissive: #FFD27F; emissiveIntensity: 0.8; side: double"></a-cone>
+    <a-entity position="0 2.6 0" rotation="-90 0 0"
+      light="type: spot; color: #FFE2A8; intensity: 3; angle: 55; penumbra: 0.5; distance: 6; decay: 1"></a-entity>
+  </a-entity>
+  <a-entity position="2 0 -7.5">
+    <a-cylinder position="0 2.92 0" radius="0.01" height="0.16" color="#222222"></a-cylinder>
+    <a-cone position="0 2.7 0" radius-bottom="0.3" radius-top="0.08" height="0.3" open-ended="true"
+      material="color: #FFE9B0; emissive: #FFD27F; emissiveIntensity: 0.8; side: double"></a-cone>
+    <a-entity position="0 2.6 0" rotation="-90 0 0"
+      light="type: spot; color: #FFE2A8; intensity: 3; angle: 55; penumbra: 0.5; distance: 6; decay: 1"></a-entity>
+  </a-entity>
+  <a-entity position="-2 0 -4.5">
+    <a-cylinder position="0 2.92 0" radius="0.01" height="0.16" color="#222222"></a-cylinder>
+    <a-cone position="0 2.7 0" radius-bottom="0.3" radius-top="0.08" height="0.3" open-ended="true"
+      material="color: #FFE9B0; emissive: #FFD27F; emissiveIntensity: 0.8; side: double"></a-cone>
+    <a-entity position="0 2.6 0" rotation="-90 0 0"
+      light="type: spot; color: #FFE2A8; intensity: 3; angle: 55; penumbra: 0.5; distance: 6; decay: 1"></a-entity>
+  </a-entity>
+  <a-entity position="2 0 -4.5">
+    <a-cylinder position="0 2.92 0" radius="0.01" height="0.16" color="#222222"></a-cylinder>
+    <a-cone position="0 2.7 0" radius-bottom="0.3" radius-top="0.08" height="0.3" open-ended="true"
+      material="color: #FFE9B0; emissive: #FFD27F; emissiveIntensity: 0.8; side: double"></a-cone>
+    <a-entity position="0 2.6 0" rotation="-90 0 0"
+      light="type: spot; color: #FFE2A8; intensity: 3; angle: 55; penumbra: 0.5; distance: 6; decay: 1"></a-entity>
+  </a-entity>
+  <a-entity position="-2 0 -1.5">
+    <a-cylinder position="0 2.92 0" radius="0.01" height="0.16" color="#222222"></a-cylinder>
+    <a-cone position="0 2.7 0" radius-bottom="0.3" radius-top="0.08" height="0.3" open-ended="true"
+      material="color: #FFE9B0; emissive: #FFD27F; emissiveIntensity: 0.8; side: double"></a-cone>
+    <a-entity position="0 2.6 0" rotation="-90 0 0"
+      light="type: spot; color: #FFE2A8; intensity: 3; angle: 55; penumbra: 0.5; distance: 6; decay: 1"></a-entity>
+  </a-entity>
+  <a-entity position="2 0 -1.5">
+    <a-cylinder position="0 2.92 0" radius="0.01" height="0.16" color="#222222"></a-cylinder>
+    <a-cone position="0 2.7 0" radius-bottom="0.3" radius-top="0.08" height="0.3" open-ended="true"
+      material="color: #FFE9B0; emissive: #FFD27F; emissiveIntensity: 0.8; side: double"></a-cone>
+    <a-entity position="0 2.6 0" rotation="-90 0 0"
+      light="type: spot; color: #FFE2A8; intensity: 3; angle: 55; penumbra: 0.5; distance: 6; decay: 1"></a-entity>
+  </a-entity>
+
   <!-- Poste du prof (près du mur du fond, tourné vers les élèves) -->
   <a-entity position="0 0 -7.7" rotation="0 0 0" scale="0.169 0.169 0.169"><a-gltf-model src="#Desk-glb" position="4.7495 0 -2.444"></a-gltf-model></a-entity>
   <a-entity position="0 0.86 -7.7" rotation="0 180 0" scale="0.01187 0.01187 0.01187"><a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375"></a-gltf-model></a-entity>
@@ -46,7 +100,17 @@
   <a-entity position="2.6 0.86 -5.6" rotation="0 0 0" scale="0.01187 0.01187 0.01187"><a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375"></a-gltf-model></a-entity>
   <a-entity position="2.6 0 -4.8" rotation="0 180 0" scale="0.069 0.069 0.069"><a-gltf-model src="#Chair-glb" position="-137.2475 0 80.4225"></a-gltf-model></a-entity>
   <a-entity position="-2.6 0 -3.6" rotation="0 180 0" scale="0.169 0.169 0.169"><a-gltf-model src="#Desk-glb" position="4.7495 0 -2.444"></a-gltf-model></a-entity>
-  <a-entity position="-2.6 0.86 -3.6" rotation="0 0 0" scale="0.01187 0.01187 0.01187"><a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375"></a-gltf-model></a-entity>
+  <!-- PC avec écran qui clignote : un panneau lumineux posé sur la dalle + une petite lumière bleutée, animés (composant animation natif) -->
+  <a-entity position="-2.6 0.86 -3.6" rotation="0 0 0" scale="0.01187 0.01187 0.01187">
+    <a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375">
+      <a-plane position="0 19.76 1.32" width="39.5" height="22"
+        material="color: #9FD4FF; emissive: #6FB8FF; emissiveIntensity: 1; shader: standard"
+        animation="property: material.emissiveIntensity; from: 1; to: 0; dur: 350; dir: alternate; loop: true; easing: easeInOutSine"></a-plane>
+      <a-entity position="0 19.76 25"
+        light="type: point; color: #8CC8FF; intensity: 1; distance: 1.5; decay: 1"
+        animation="property: light.intensity; from: 1; to: 0; dur: 350; dir: alternate; loop: true; easing: easeInOutSine"></a-entity>
+    </a-gltf-model>
+  </a-entity>
   <a-entity position="-2.6 0 -2.8" rotation="0 180 0" scale="0.069 0.069 0.069"><a-gltf-model src="#Chair-glb" position="-137.2475 0 80.4225"></a-gltf-model></a-entity>
   <a-entity position="0 0 -3.6" rotation="0 180 0" scale="0.169 0.169 0.169"><a-gltf-model src="#Desk-glb" position="4.7495 0 -2.444"></a-gltf-model></a-entity>
   <a-entity position="0 0.86 -3.6" rotation="0 0 0" scale="0.01187 0.01187 0.01187"><a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375"></a-gltf-model></a-entity>
@@ -61,7 +125,17 @@
   <a-entity position="0 0.86 -1.6" rotation="0 0 0" scale="0.01187 0.01187 0.01187"><a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375"></a-gltf-model></a-entity>
   <a-entity position="0 0 -0.8" rotation="0 180 0" scale="0.069 0.069 0.069"><a-gltf-model src="#Chair-glb" position="-137.2475 0 80.4225"></a-gltf-model></a-entity>
   <a-entity position="2.6 0 -1.6" rotation="0 180 0" scale="0.169 0.169 0.169"><a-gltf-model src="#Desk-glb" position="4.7495 0 -2.444"></a-gltf-model></a-entity>
-  <a-entity position="2.6 0.86 -1.6" rotation="0 0 0" scale="0.01187 0.01187 0.01187"><a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375"></a-gltf-model></a-entity>
+  <!-- PC avec écran qui clignote : un panneau lumineux posé sur la dalle + une petite lumière bleutée, animés (composant animation natif) -->
+  <a-entity position="2.6 0.86 -1.6" rotation="0 0 0" scale="0.01187 0.01187 0.01187">
+    <a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375">
+      <a-plane position="0 19.76 1.32" width="39.5" height="22"
+        material="color: #9FD4FF; emissive: #6FB8FF; emissiveIntensity: 1; shader: standard"
+        animation="property: material.emissiveIntensity; from: 1; to: 0; dur: 600; dir: alternate; loop: true; easing: easeInOutSine"></a-plane>
+      <a-entity position="0 19.76 25"
+        light="type: point; color: #8CC8FF; intensity: 1; distance: 1.5; decay: 1"
+        animation="property: light.intensity; from: 1; to: 0; dur: 600; dir: alternate; loop: true; easing: easeInOutSine"></a-entity>
+    </a-gltf-model>
+  </a-entity>
   <a-entity position="2.6 0 -0.8" rotation="0 180 0" scale="0.069 0.069 0.069"><a-gltf-model src="#Chair-glb" position="-137.2475 0 80.4225"></a-gltf-model></a-entity>
 
   <!-- Mur droit -->
