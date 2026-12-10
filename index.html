@@ -7,6 +7,10 @@
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
+    <div id="ecran-entree">
+  <p>METTEZ UN CASQUE AUDIO</p>
+  <button id="btn-entrer">ENTRER DANS LE LIEU</button>
+</div>
     <a-scene background="color: #D47800" fog="type: exponential; color: #9E4200; density: 0.15 ">
   <!-- Cube de 1 m de côté posé sur le sol (y = 0.5, la moitié de sa hauteur) et éloigné de 4 mètres de la caméra -->
 
@@ -14,6 +18,7 @@
     <a-asset-item id="Chair-glb" src="models/chaise.glb"></a-asset-item>
     <a-asset-item id="Desk-glb" src="models/bureau.glb"></a-asset-item>
     <a-asset-item id="Computer-glb" src="models/ordinateur.glb"></a-asset-item>
+    <audio id="neon-buzz" src="models/neon-buzz.mp3" preload="auto"></audio>
   </a-assets>
 
   <!--
@@ -85,7 +90,18 @@
 
   <!-- Poste du prof (près du mur du fond, tourné vers les élèves) -->
   <a-entity position="0 0 -7.7" rotation="0 0 0" scale="0.169 0.169 0.169"><a-gltf-model src="#Desk-glb" position="4.7495 0 -2.444"></a-gltf-model></a-entity>
-  <a-entity position="0 0.86 -7.7" rotation="0 180 0" scale="0.01187 0.01187 0.01187"><a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375"></a-gltf-model></a-entity>
+  <!-- PC avec écran qui clignote : un panneau lumineux posé sur la dalle + une petite lumière bleutée, animés (composant animation natif) -->
+  <a-entity position="0 0.86 -7.7" rotation="0 180 0" scale="0.01187 0.01187 0.01187">
+    <a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375">
+      <a-plane position="0 19.76 1.32" width="39.5" height="22"
+        material="color: #9FD4FF; emissive: #6FB8FF; emissiveIntensity: 1; shader: standard"
+        animation="property: material.emissiveIntensity; from: 1; to: 0; dur: 450; dir: alternate; loop: true; easing: easeInOutSine"></a-plane>
+      <a-entity position="0 19.76 25"
+        light="type: point; color: #8CC8FF; intensity: 1; distance: 1.5; decay: 1"
+        sound="src: #neon-buzz; autoplay: true; loop: true; positional: true; volume: 0.6; refDistance: 1; rolloffFactor: 1.5"
+        animation="property: light.intensity; from: 1; to: 0; dur: 450; dir: alternate; loop: true; easing: easeInOutSine"></a-entity>
+    </a-gltf-model>
+  </a-entity>
   <a-entity position="0 0 -8.5" rotation="0 0 0" scale="0.069 0.069 0.069"><a-gltf-model src="#Chair-glb" position="-137.2475 0 80.4225"></a-gltf-model></a-entity>
 
   <!-- Postes élèves : 3 rangées × 3 colonnes (x = -2.6, 0, 2.6), tournés vers le prof.
@@ -108,6 +124,7 @@
         animation="property: material.emissiveIntensity; from: 1; to: 0; dur: 350; dir: alternate; loop: true; easing: easeInOutSine"></a-plane>
       <a-entity position="0 19.76 25"
         light="type: point; color: #8CC8FF; intensity: 1; distance: 1.5; decay: 1"
+        sound="src: #neon-buzz; autoplay: true; loop: true; positional: true; volume: 0.6; refDistance: 1; rolloffFactor: 1.5"
         animation="property: light.intensity; from: 1; to: 0; dur: 350; dir: alternate; loop: true; easing: easeInOutSine"></a-entity>
     </a-gltf-model>
   </a-entity>
@@ -133,6 +150,7 @@
         animation="property: material.emissiveIntensity; from: 1; to: 0; dur: 600; dir: alternate; loop: true; easing: easeInOutSine"></a-plane>
       <a-entity position="0 19.76 25"
         light="type: point; color: #8CC8FF; intensity: 1; distance: 1.5; decay: 1"
+        sound="src: #neon-buzz; autoplay: true; loop: true; positional: true; volume: 0.6; refDistance: 1; rolloffFactor: 1.5"
         animation="property: light.intensity; from: 1; to: 0; dur: 600; dir: alternate; loop: true; easing: easeInOutSine"></a-entity>
     </a-gltf-model>
   </a-entity>
