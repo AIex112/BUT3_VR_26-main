@@ -11,9 +11,9 @@
   <!-- Cube de 1 m de côté posé sur le sol (y = 0.5, la moitié de sa hauteur) et éloigné de 4 mètres de la caméra -->
 
   <a-assets timeout="10000">
-    <a-asset-item id="Chair-glb" src="models/Chair%20by%20CMHT%20Oculus%20-%20bqTogxkwYvK%20(1).glb"></a-asset-item>
-    <a-asset-item id="Desk-glb" src="models/Desk%20by%20Kenney%20-%206PbVkqPzEU.glb"></a-asset-item>
-    <a-asset-item id="Computer-glb" src="models/Computer%20by%20Poly%20by%20Google%20-%202EHvZLax4Y3.glb"></a-asset-item>
+    <a-asset-item id="Chair-glb" src="models/chaise.glb"></a-asset-item>
+    <a-asset-item id="Desk-glb" src="models/bureau.glb"></a-asset-item>
+    <a-asset-item id="Computer-glb" src="models/ordinateur.glb"></a-asset-item>
   </a-assets>
 
   <!--
@@ -21,48 +21,48 @@
     intérieur 8 m (x de -4 à 4) × 11.5 m (z de -9.5 à 2) × 3 m de haut. Murs de 0.2 m d'épaisseur.
 
     Tailles réglées :
-      - bureau  : échelle 1.95   → 1.43 m × 0.76 m, plateau à 0.75 m
-      - PC      : échelle 0.0012 → écran ~0.46 m de large, posé sur le plateau (y = 0.75)
-      - chaise  : échelle 0.024  → ~0.91 m de haut, assise à ~0.46 m
+      - bureau  : échelle 0.169   → 1.65 m × 0.88 m, plateau à ~0.86 m
+      - PC      : échelle 0.01187 → écran ~0.52 m de large, posé sur le plateau (y = 0.86)
+      - chaise  : échelle 0.069   → ~1.05 m de haut
     Chaque a-gltf-model est décalé dans son entité pour que l'entité soit au centre du modèle
     (les modèles ont leur origine dans un coin) : on peut donc tourner l'entité sans qu'elle se déplace.
     Rotation 0 : le PC est tourné vers +z, la chaise regarde vers +z.
   -->
 
   <!-- Poste du prof (près du mur du fond, tourné vers les élèves) -->
-  <a-entity position="0 0 -7.7" rotation="0 0 0" scale="1.95 1.95 1.95"><a-gltf-model src="#Desk-glb" position="0.357 0 -0.184"></a-gltf-model></a-entity>
-  <a-entity position="0 0.75 -7.7" rotation="0 180 0" scale="0.0012 0.0012 0.0012"><a-gltf-model src="#Computer-glb" position="-94.7 1.18 -4.6"></a-gltf-model></a-entity>
-  <a-entity position="0 0 -8.4" rotation="0 0 0" scale="0.024 0.024 0.024"><a-gltf-model src="#Chair-glb" position="-343 0 200.99"></a-gltf-model></a-entity>
+  <a-entity position="0 0 -7.7" rotation="0 0 0" scale="0.169 0.169 0.169"><a-gltf-model src="#Desk-glb" position="4.7495 0 -2.444"></a-gltf-model></a-entity>
+  <a-entity position="0 0.86 -7.7" rotation="0 180 0" scale="0.01187 0.01187 0.01187"><a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375"></a-gltf-model></a-entity>
+  <a-entity position="0 0 -8.5" rotation="0 0 0" scale="0.069 0.069 0.069"><a-gltf-model src="#Chair-glb" position="-137.2475 0 80.4225"></a-gltf-model></a-entity>
 
   <!-- Postes élèves : 3 rangées × 3 colonnes (x = -2.6, 0, 2.6), tournés vers le prof.
-       Rangées de bureaux : z = -5.4, -3.5, -1.6 (chaises 0.7 m derrière chaque bureau) -->
-  <a-entity position="-2.6 0 -5.4" rotation="0 180 0" scale="1.95 1.95 1.95"><a-gltf-model src="#Desk-glb" position="0.357 0 -0.184"></a-gltf-model></a-entity>
-  <a-entity position="-2.6 0.75 -5.4" rotation="0 0 0" scale="0.0012 0.0012 0.0012"><a-gltf-model src="#Computer-glb" position="-94.7 1.18 -4.6"></a-gltf-model></a-entity>
-  <a-entity position="-2.6 0 -4.7" rotation="0 180 0" scale="0.024 0.024 0.024"><a-gltf-model src="#Chair-glb" position="-343 0 200.99"></a-gltf-model></a-entity>
-  <a-entity position="0 0 -5.4" rotation="0 180 0" scale="1.95 1.95 1.95"><a-gltf-model src="#Desk-glb" position="0.357 0 -0.184"></a-gltf-model></a-entity>
-  <a-entity position="0 0.75 -5.4" rotation="0 0 0" scale="0.0012 0.0012 0.0012"><a-gltf-model src="#Computer-glb" position="-94.7 1.18 -4.6"></a-gltf-model></a-entity>
-  <a-entity position="0 0 -4.7" rotation="0 180 0" scale="0.024 0.024 0.024"><a-gltf-model src="#Chair-glb" position="-343 0 200.99"></a-gltf-model></a-entity>
-  <a-entity position="2.6 0 -5.4" rotation="0 180 0" scale="1.95 1.95 1.95"><a-gltf-model src="#Desk-glb" position="0.357 0 -0.184"></a-gltf-model></a-entity>
-  <a-entity position="2.6 0.75 -5.4" rotation="0 0 0" scale="0.0012 0.0012 0.0012"><a-gltf-model src="#Computer-glb" position="-94.7 1.18 -4.6"></a-gltf-model></a-entity>
-  <a-entity position="2.6 0 -4.7" rotation="0 180 0" scale="0.024 0.024 0.024"><a-gltf-model src="#Chair-glb" position="-343 0 200.99"></a-gltf-model></a-entity>
-  <a-entity position="-2.6 0 -3.5" rotation="0 180 0" scale="1.95 1.95 1.95"><a-gltf-model src="#Desk-glb" position="0.357 0 -0.184"></a-gltf-model></a-entity>
-  <a-entity position="-2.6 0.75 -3.5" rotation="0 0 0" scale="0.0012 0.0012 0.0012"><a-gltf-model src="#Computer-glb" position="-94.7 1.18 -4.6"></a-gltf-model></a-entity>
-  <a-entity position="-2.6 0 -2.8" rotation="0 180 0" scale="0.024 0.024 0.024"><a-gltf-model src="#Chair-glb" position="-343 0 200.99"></a-gltf-model></a-entity>
-  <a-entity position="0 0 -3.5" rotation="0 180 0" scale="1.95 1.95 1.95"><a-gltf-model src="#Desk-glb" position="0.357 0 -0.184"></a-gltf-model></a-entity>
-  <a-entity position="0 0.75 -3.5" rotation="0 0 0" scale="0.0012 0.0012 0.0012"><a-gltf-model src="#Computer-glb" position="-94.7 1.18 -4.6"></a-gltf-model></a-entity>
-  <a-entity position="0 0 -2.8" rotation="0 180 0" scale="0.024 0.024 0.024"><a-gltf-model src="#Chair-glb" position="-343 0 200.99"></a-gltf-model></a-entity>
-  <a-entity position="2.6 0 -3.5" rotation="0 180 0" scale="1.95 1.95 1.95"><a-gltf-model src="#Desk-glb" position="0.357 0 -0.184"></a-gltf-model></a-entity>
-  <a-entity position="2.6 0.75 -3.5" rotation="0 0 0" scale="0.0012 0.0012 0.0012"><a-gltf-model src="#Computer-glb" position="-94.7 1.18 -4.6"></a-gltf-model></a-entity>
-  <a-entity position="2.6 0 -2.8" rotation="0 180 0" scale="0.024 0.024 0.024"><a-gltf-model src="#Chair-glb" position="-343 0 200.99"></a-gltf-model></a-entity>
-  <a-entity position="-2.6 0 -1.6" rotation="0 180 0" scale="1.95 1.95 1.95"><a-gltf-model src="#Desk-glb" position="0.357 0 -0.184"></a-gltf-model></a-entity>
-  <a-entity position="-2.6 0.75 -1.6" rotation="0 0 0" scale="0.0012 0.0012 0.0012"><a-gltf-model src="#Computer-glb" position="-94.7 1.18 -4.6"></a-gltf-model></a-entity>
-  <a-entity position="-2.6 0 -0.9" rotation="0 180 0" scale="0.024 0.024 0.024"><a-gltf-model src="#Chair-glb" position="-343 0 200.99"></a-gltf-model></a-entity>
-  <a-entity position="0 0 -1.6" rotation="0 180 0" scale="1.95 1.95 1.95"><a-gltf-model src="#Desk-glb" position="0.357 0 -0.184"></a-gltf-model></a-entity>
-  <a-entity position="0 0.75 -1.6" rotation="0 0 0" scale="0.0012 0.0012 0.0012"><a-gltf-model src="#Computer-glb" position="-94.7 1.18 -4.6"></a-gltf-model></a-entity>
-  <a-entity position="0 0 -0.9" rotation="0 180 0" scale="0.024 0.024 0.024"><a-gltf-model src="#Chair-glb" position="-343 0 200.99"></a-gltf-model></a-entity>
-  <a-entity position="2.6 0 -1.6" rotation="0 180 0" scale="1.95 1.95 1.95"><a-gltf-model src="#Desk-glb" position="0.357 0 -0.184"></a-gltf-model></a-entity>
-  <a-entity position="2.6 0.75 -1.6" rotation="0 0 0" scale="0.0012 0.0012 0.0012"><a-gltf-model src="#Computer-glb" position="-94.7 1.18 -4.6"></a-gltf-model></a-entity>
-  <a-entity position="2.6 0 -0.9" rotation="0 180 0" scale="0.024 0.024 0.024"><a-gltf-model src="#Chair-glb" position="-343 0 200.99"></a-gltf-model></a-entity>
+       Rangées de bureaux : z = -5.6, -3.6, -1.6 (chaises 0.8 m derrière chaque bureau) -->
+  <a-entity position="-2.6 0 -5.6" rotation="0 180 0" scale="0.169 0.169 0.169"><a-gltf-model src="#Desk-glb" position="4.7495 0 -2.444"></a-gltf-model></a-entity>
+  <a-entity position="-2.6 0.86 -5.6" rotation="0 0 0" scale="0.01187 0.01187 0.01187"><a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375"></a-gltf-model></a-entity>
+  <a-entity position="-2.6 0 -4.8" rotation="0 180 0" scale="0.069 0.069 0.069"><a-gltf-model src="#Chair-glb" position="-137.2475 0 80.4225"></a-gltf-model></a-entity>
+  <a-entity position="0 0 -5.6" rotation="0 180 0" scale="0.169 0.169 0.169"><a-gltf-model src="#Desk-glb" position="4.7495 0 -2.444"></a-gltf-model></a-entity>
+  <a-entity position="0 0.86 -5.6" rotation="0 0 0" scale="0.01187 0.01187 0.01187"><a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375"></a-gltf-model></a-entity>
+  <a-entity position="0 0 -4.8" rotation="0 180 0" scale="0.069 0.069 0.069"><a-gltf-model src="#Chair-glb" position="-137.2475 0 80.4225"></a-gltf-model></a-entity>
+  <a-entity position="2.6 0 -5.6" rotation="0 180 0" scale="0.169 0.169 0.169"><a-gltf-model src="#Desk-glb" position="4.7495 0 -2.444"></a-gltf-model></a-entity>
+  <a-entity position="2.6 0.86 -5.6" rotation="0 0 0" scale="0.01187 0.01187 0.01187"><a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375"></a-gltf-model></a-entity>
+  <a-entity position="2.6 0 -4.8" rotation="0 180 0" scale="0.069 0.069 0.069"><a-gltf-model src="#Chair-glb" position="-137.2475 0 80.4225"></a-gltf-model></a-entity>
+  <a-entity position="-2.6 0 -3.6" rotation="0 180 0" scale="0.169 0.169 0.169"><a-gltf-model src="#Desk-glb" position="4.7495 0 -2.444"></a-gltf-model></a-entity>
+  <a-entity position="-2.6 0.86 -3.6" rotation="0 0 0" scale="0.01187 0.01187 0.01187"><a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375"></a-gltf-model></a-entity>
+  <a-entity position="-2.6 0 -2.8" rotation="0 180 0" scale="0.069 0.069 0.069"><a-gltf-model src="#Chair-glb" position="-137.2475 0 80.4225"></a-gltf-model></a-entity>
+  <a-entity position="0 0 -3.6" rotation="0 180 0" scale="0.169 0.169 0.169"><a-gltf-model src="#Desk-glb" position="4.7495 0 -2.444"></a-gltf-model></a-entity>
+  <a-entity position="0 0.86 -3.6" rotation="0 0 0" scale="0.01187 0.01187 0.01187"><a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375"></a-gltf-model></a-entity>
+  <a-entity position="0 0 -2.8" rotation="0 180 0" scale="0.069 0.069 0.069"><a-gltf-model src="#Chair-glb" position="-137.2475 0 80.4225"></a-gltf-model></a-entity>
+  <a-entity position="2.6 0 -3.6" rotation="0 180 0" scale="0.169 0.169 0.169"><a-gltf-model src="#Desk-glb" position="4.7495 0 -2.444"></a-gltf-model></a-entity>
+  <a-entity position="2.6 0.86 -3.6" rotation="0 0 0" scale="0.01187 0.01187 0.01187"><a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375"></a-gltf-model></a-entity>
+  <a-entity position="2.6 0 -2.8" rotation="0 180 0" scale="0.069 0.069 0.069"><a-gltf-model src="#Chair-glb" position="-137.2475 0 80.4225"></a-gltf-model></a-entity>
+  <a-entity position="-2.6 0 -1.6" rotation="0 180 0" scale="0.169 0.169 0.169"><a-gltf-model src="#Desk-glb" position="4.7495 0 -2.444"></a-gltf-model></a-entity>
+  <a-entity position="-2.6 0.86 -1.6" rotation="0 0 0" scale="0.01187 0.01187 0.01187"><a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375"></a-gltf-model></a-entity>
+  <a-entity position="-2.6 0 -0.8" rotation="0 180 0" scale="0.069 0.069 0.069"><a-gltf-model src="#Chair-glb" position="-137.2475 0 80.4225"></a-gltf-model></a-entity>
+  <a-entity position="0 0 -1.6" rotation="0 180 0" scale="0.169 0.169 0.169"><a-gltf-model src="#Desk-glb" position="4.7495 0 -2.444"></a-gltf-model></a-entity>
+  <a-entity position="0 0.86 -1.6" rotation="0 0 0" scale="0.01187 0.01187 0.01187"><a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375"></a-gltf-model></a-entity>
+  <a-entity position="0 0 -0.8" rotation="0 180 0" scale="0.069 0.069 0.069"><a-gltf-model src="#Chair-glb" position="-137.2475 0 80.4225"></a-gltf-model></a-entity>
+  <a-entity position="2.6 0 -1.6" rotation="0 180 0" scale="0.169 0.169 0.169"><a-gltf-model src="#Desk-glb" position="4.7495 0 -2.444"></a-gltf-model></a-entity>
+  <a-entity position="2.6 0.86 -1.6" rotation="0 0 0" scale="0.01187 0.01187 0.01187"><a-gltf-model src="#Computer-glb" position="-11.0065 0.138 -0.5375"></a-gltf-model></a-entity>
+  <a-entity position="2.6 0 -0.8" rotation="0 180 0" scale="0.069 0.069 0.069"><a-gltf-model src="#Chair-glb" position="-137.2475 0 80.4225"></a-gltf-model></a-entity>
 
   <!-- Mur droit -->
   <a-box
