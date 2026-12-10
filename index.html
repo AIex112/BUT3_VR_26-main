@@ -19,20 +19,11 @@
     <a-asset-item id="Desk-glb" src="models/bureau.glb"></a-asset-item>
     <a-asset-item id="Computer-glb" src="models/ordinateur.glb"></a-asset-item>
     <audio id="neon-buzz" src="models/neon-buzz.mp3" preload="auto"></audio>
+    <audio id="ambiance-calm" src="models/ambiance-calm.mp3" preload="auto"></audio>
   </a-assets>
 
-  <!--
-    Salle à l'échelle réelle (1 unité = 1 m, caméra = yeux d'une personne de 1.60 m) :
-    intérieur 8 m (x de -4 à 4) × 11.5 m (z de -9.5 à 2) × 3 m de haut. Murs de 0.2 m d'épaisseur.
-
-    Tailles réglées :
-      - bureau  : échelle 0.169   → 1.65 m × 0.88 m, plateau à ~0.86 m
-      - PC      : échelle 0.01187 → écran ~0.52 m de large, posé sur le plateau (y = 0.86)
-      - chaise  : échelle 0.069   → ~1.05 m de haut
-    Chaque a-gltf-model est décalé dans son entité pour que l'entité soit au centre du modèle
-    (les modèles ont leur origine dans un coin) : on peut donc tourner l'entité sans qu'elle se déplace.
-    Rotation 0 : le PC est tourné vers +z, la chaise regarde vers +z.
-  -->
+  <!-- Musique d'ambiance : non positionnelle (même volume partout dans la salle), en boucle, assez basse -->
+  <a-entity sound="src: #ambiance-calm; autoplay: true; loop: true; positional: false; volume: 0.3"></a-entity>
 
   <!--
     LUMIÈRES
@@ -98,7 +89,7 @@
         animation="property: material.emissiveIntensity; from: 1; to: 0; dur: 450; dir: alternate; loop: true; easing: easeInOutSine"></a-plane>
       <a-entity position="0 19.76 25"
         light="type: point; color: #8CC8FF; intensity: 1; distance: 1.5; decay: 1"
-        sound="src: #neon-buzz; autoplay: true; loop: true; positional: true; volume: 3.5; refDistance: 3; rolloffFactor: 0.8"
+        sound="src: #neon-buzz; autoplay: true; loop: true; positional: true; volume: 1.5; refDistance: 1.5; rolloffFactor: 0.9"
         animation="property: light.intensity; from: 1; to: 0; dur: 450; dir: alternate; loop: true; easing: easeInOutSine"></a-entity>
     </a-gltf-model>
   </a-entity>
@@ -124,7 +115,7 @@
         animation="property: material.emissiveIntensity; from: 1; to: 0; dur: 350; dir: alternate; loop: true; easing: easeInOutSine"></a-plane>
       <a-entity position="0 19.76 25"
         light="type: point; color: #8CC8FF; intensity: 1; distance: 1.5; decay: 1"
-        sound="src: #neon-buzz; autoplay: true; loop: true; positional: true; volume: 3.5; refDistance: 3; rolloffFactor: 0.8"
+        sound="src: #neon-buzz; autoplay: true; loop: true; positional: true; volume: 1.5; refDistance: 1.5; rolloffFactor: 0.9"
         animation="property: light.intensity; from: 1; to: 0; dur: 350; dir: alternate; loop: true; easing: easeInOutSine"></a-entity>
     </a-gltf-model>
   </a-entity>
@@ -150,7 +141,7 @@
         animation="property: material.emissiveIntensity; from: 1; to: 0; dur: 600; dir: alternate; loop: true; easing: easeInOutSine"></a-plane>
       <a-entity position="0 19.76 25"
         light="type: point; color: #8CC8FF; intensity: 1; distance: 1.5; decay: 1"
-        sound="src: #neon-buzz; autoplay: true; loop: true; positional: true; volume: 3.5; refDistance: 3; rolloffFactor: 0.8"
+        sound="src: #neon-buzz; autoplay: true; loop: true; positional: true; volume: 1.5; refDistance: 1.5; rolloffFactor: 0.9"
         animation="property: light.intensity; from: 1; to: 0; dur: 600; dir: alternate; loop: true; easing: easeInOutSine"></a-entity>
     </a-gltf-model>
   </a-entity>
