@@ -65,7 +65,7 @@
         <a-entity mixin="zone-salle" position="0 1.5 -3.75"></a-entity>
       </a-entity>
       <a-entity
-        sound="src: #ambiance-etrange; autoplay: false; loop: true; positional: false; volume: 0.3; on: obbcollisionended"
+        sound="src: #ambiance-etrange; autoplay: false; loop: true; positional: false; volume: 0.2; on: obbcollisionended"
       >
         <a-entity mixin="zone-salle" position="0 1.5 -3.75"></a-entity>
       </a-entity>
@@ -103,7 +103,7 @@
       >
         <a-entity mixin="zone-salle"></a-entity>
 
-        <!-- Lampes plafond -->
+        <!-- Lampes plafond : éteintes au départ ; après la porte elles clignotent avec le son du néon -->
         <a-entity position="-2 -1.5 -3.75">
           <a-cylinder
             position="0 2.92 0"
@@ -128,6 +128,7 @@
             position="0 2.6 0"
             rotation="-90 0 0"
             light="type: spot; color: #FFE2A8; intensity: 0; angle: 55; penumbra: 0.5; distance: 6; decay: 1"
+            sound="src: #neon-buzz; autoplay: false; on: obbcollisionended; loop: true; positional: true; volume: 1.5; refDistance: 1.5; rolloffFactor: 0.9"
             animation="property: light.intensity; from: 3; to: 0.3; dur: 300; dir: alternate; loop: true; easing: easeInOutSine; startEvents: obbcollisionended"
             animation__bleu_color="property: light.color; to: #5B8CFF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
           >
@@ -158,6 +159,7 @@
             position="0 2.6 0"
             rotation="-90 0 0"
             light="type: spot; color: #FFE2A8; intensity: 0; angle: 55; penumbra: 0.5; distance: 6; decay: 1"
+            sound="src: #neon-buzz; autoplay: false; on: obbcollisionended; loop: true; positional: true; volume: 1.5; refDistance: 1.5; rolloffFactor: 0.9"
             animation="property: light.intensity; from: 3; to: 0.3; dur: 550; dir: alternate; loop: true; easing: easeInOutSine; startEvents: obbcollisionended"
             animation__bleu_color="property: light.color; to: #5B8CFF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
           >
@@ -188,6 +190,7 @@
             position="0 2.6 0"
             rotation="-90 0 0"
             light="type: spot; color: #FFE2A8; intensity: 0; angle: 55; penumbra: 0.5; distance: 6; decay: 1"
+            sound="src: #neon-buzz; autoplay: false; on: obbcollisionended; loop: true; positional: true; volume: 1.5; refDistance: 1.5; rolloffFactor: 0.9"
             animation="property: light.intensity; from: 3; to: 0.3; dur: 420; dir: alternate; loop: true; easing: easeInOutSine; startEvents: obbcollisionended"
             animation__bleu_color="property: light.color; to: #5B8CFF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
           >
@@ -218,6 +221,7 @@
             position="0 2.6 0"
             rotation="-90 0 0"
             light="type: spot; color: #FFE2A8; intensity: 0; angle: 55; penumbra: 0.5; distance: 6; decay: 1"
+            sound="src: #neon-buzz; autoplay: false; on: obbcollisionended; loop: true; positional: true; volume: 1.5; refDistance: 1.5; rolloffFactor: 0.9"
             animation="property: light.intensity; from: 3; to: 0.3; dur: 700; dir: alternate; loop: true; easing: easeInOutSine; startEvents: obbcollisionended"
             animation__bleu_color="property: light.color; to: #5B8CFF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
           >
@@ -248,6 +252,7 @@
             position="0 2.6 0"
             rotation="-90 0 0"
             light="type: spot; color: #FFE2A8; intensity: 0; angle: 55; penumbra: 0.5; distance: 6; decay: 1"
+            sound="src: #neon-buzz; autoplay: false; on: obbcollisionended; loop: true; positional: true; volume: 1.5; refDistance: 1.5; rolloffFactor: 0.9"
             animation="property: light.intensity; from: 3; to: 0.3; dur: 380; dir: alternate; loop: true; easing: easeInOutSine; startEvents: obbcollisionended"
             animation__bleu_color="property: light.color; to: #5B8CFF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
           >
@@ -278,6 +283,7 @@
             position="0 2.6 0"
             rotation="-90 0 0"
             light="type: spot; color: #FFE2A8; intensity: 0; angle: 55; penumbra: 0.5; distance: 6; decay: 1"
+            sound="src: #neon-buzz; autoplay: false; on: obbcollisionended; loop: true; positional: true; volume: 1.5; refDistance: 1.5; rolloffFactor: 0.9"
             animation="property: light.intensity; from: 3; to: 0.3; dur: 620; dir: alternate; loop: true; easing: easeInOutSine; startEvents: obbcollisionended"
             animation__bleu_color="property: light.color; to: #5B8CFF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
           >
