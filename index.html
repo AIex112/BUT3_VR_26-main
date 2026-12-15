@@ -14,6 +14,10 @@
     <a-scene
       background="color: #D47800"
       fog="type: exponential; color: #9E4200; density: 0.15 "
+      animation__bleu_fog="property: fog.color; to: #005C9E; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+      animation__origine_fog="property: fog.color; to: #9E4200; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+      animation__bleu_fond="property: background.color; to: #005CD4; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+      animation__origine_fond="property: background.color; to: #D47800; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
     >
       <a-assets timeout="10000">
         <a-asset-item id="Chair-glb" src="models/chaise.glb"></a-asset-item>
@@ -28,6 +32,24 @@
           src="models/ambiance-calm.mp3"
           preload="auto"
         ></audio>
+
+        <!--
+          ÉVÉNEMENT DE LA PORTE (100 % A-Frame, sans JS)
+          "zone-salle" = boîte invisible de la taille de l'intérieur de la salle, avec obb-collider.
+          La caméra a aussi un obb-collider :
+            - quand elle SORT de la salle (en passant la porte) -> événement "obbcollisionended" -> tout passe au bleu
+            - quand elle RENTRE -> événement "obbcollisionstarted" -> tout revient comme avant
+          Un événement ne touche que l'élément qui le reçoit (et ses parents) : chaque élément qui change
+          de couleur contient donc sa propre "zone-salle" (placée pour tomber pile sur la salle).
+          Les animations (animation__bleu_... / animation__origine_...) sont écrites sur chaque élément,
+          APRÈS son light/material (sinon A-Frame ne trouve pas la couleur de départ et la page plante).
+        -->
+        <a-mixin
+          id="zone-salle"
+          geometry="primitive: box; width: 8; height: 3; depth: 11.5"
+          visible="false"
+          obb-collider
+        ></a-mixin>
       </a-assets>
 
       <!-- Musique d'ambiance -->
@@ -35,9 +57,22 @@
         sound="src: #ambiance-calm; autoplay: true; loop: true; positional: false; volume: 0.3"
       ></a-entity>
 
+      <!-- Caméra (personne de 1.60 m) avec un obb-collider pour détecter le passage de la porte -->
+      <a-entity
+        camera
+        look-controls
+        wasd-controls
+        position="0 1.6 0"
+        obb-collider
+      ></a-entity>
+
       <a-entity
         light="type: ambient; color: #FFFFFF; intensity: 0.5"
-      ></a-entity>
+        animation__bleu_color="property: light.color; to: #A8C5FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+        animation__origine_color="property: light.color; to: #FFFFFF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+      >
+        <a-entity mixin="zone-salle" position="0 1.5 -3.75"></a-entity>
+      </a-entity>
 
       <!-- Lampes plafond -->
       <a-entity position="-2 0 -7.5">
@@ -55,13 +90,23 @@
           open-ended="true"
           material="color: #FFE9B0; emissive: #FFD27F; emissiveIntensity: 0.8; side: double"
           animation="property: material.emissiveIntensity; from: 0.8; to: 0.1; dur: 300; dir: alternate; loop: true; easing: easeInOutSine"
-        ></a-cone>
+          animation__bleu_color="property: material.color; to: #B0C6FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+          animation__origine_color="property: material.color; to: #FFE9B0; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+          animation__bleu_emissive="property: material.emissive; to: #7FACFF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+          animation__origine_emissive="property: material.emissive; to: #FFD27F; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+        >
+          <a-entity mixin="zone-salle" position="2 -1.2 3.75"></a-entity>
+        </a-cone>
         <a-entity
           position="0 2.6 0"
           rotation="-90 0 0"
           light="type: spot; color: #FFE2A8; intensity: 3; angle: 55; penumbra: 0.5; distance: 6; decay: 1"
           animation="property: light.intensity; from: 3; to: 0.3; dur: 300; dir: alternate; loop: true; easing: easeInOutSine"
-        ></a-entity>
+          animation__bleu_color="property: light.color; to: #A8C5FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+          animation__origine_color="property: light.color; to: #FFE2A8; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+        >
+          <a-entity mixin="zone-salle" position="2 -3.75 -1.1" rotation="90 0 0"></a-entity>
+        </a-entity>
       </a-entity>
       <a-entity position="2 0 -7.5">
         <a-cylinder
@@ -78,13 +123,23 @@
           open-ended="true"
           material="color: #FFE9B0; emissive: #FFD27F; emissiveIntensity: 0.8; side: double"
           animation="property: material.emissiveIntensity; from: 0.8; to: 0.1; dur: 550; dir: alternate; loop: true; easing: easeInOutSine"
-        ></a-cone>
+          animation__bleu_color="property: material.color; to: #B0C6FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+          animation__origine_color="property: material.color; to: #FFE9B0; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+          animation__bleu_emissive="property: material.emissive; to: #7FACFF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+          animation__origine_emissive="property: material.emissive; to: #FFD27F; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+        >
+          <a-entity mixin="zone-salle" position="-2 -1.2 3.75"></a-entity>
+        </a-cone>
         <a-entity
           position="0 2.6 0"
           rotation="-90 0 0"
           light="type: spot; color: #FFE2A8; intensity: 3; angle: 55; penumbra: 0.5; distance: 6; decay: 1"
           animation="property: light.intensity; from: 3; to: 0.3; dur: 550; dir: alternate; loop: true; easing: easeInOutSine"
-        ></a-entity>
+          animation__bleu_color="property: light.color; to: #A8C5FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+          animation__origine_color="property: light.color; to: #FFE2A8; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+        >
+          <a-entity mixin="zone-salle" position="-2 -3.75 -1.1" rotation="90 0 0"></a-entity>
+        </a-entity>
       </a-entity>
       <a-entity position="-2 0 -4.5">
         <a-cylinder
@@ -101,13 +156,23 @@
           open-ended="true"
           material="color: #FFE9B0; emissive: #FFD27F; emissiveIntensity: 0.8; side: double"
           animation="property: material.emissiveIntensity; from: 0.8; to: 0.1; dur: 420; dir: alternate; loop: true; easing: easeInOutSine"
-        ></a-cone>
+          animation__bleu_color="property: material.color; to: #B0C6FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+          animation__origine_color="property: material.color; to: #FFE9B0; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+          animation__bleu_emissive="property: material.emissive; to: #7FACFF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+          animation__origine_emissive="property: material.emissive; to: #FFD27F; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+        >
+          <a-entity mixin="zone-salle" position="2 -1.2 0.75"></a-entity>
+        </a-cone>
         <a-entity
           position="0 2.6 0"
           rotation="-90 0 0"
           light="type: spot; color: #FFE2A8; intensity: 3; angle: 55; penumbra: 0.5; distance: 6; decay: 1"
           animation="property: light.intensity; from: 3; to: 0.3; dur: 420; dir: alternate; loop: true; easing: easeInOutSine"
-        ></a-entity>
+          animation__bleu_color="property: light.color; to: #A8C5FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+          animation__origine_color="property: light.color; to: #FFE2A8; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+        >
+          <a-entity mixin="zone-salle" position="2 -0.75 -1.1" rotation="90 0 0"></a-entity>
+        </a-entity>
       </a-entity>
       <a-entity position="2 0 -4.5">
         <a-cylinder
@@ -124,13 +189,23 @@
           open-ended="true"
           material="color: #FFE9B0; emissive: #FFD27F; emissiveIntensity: 0.8; side: double"
           animation="property: material.emissiveIntensity; from: 0.8; to: 0.1; dur: 700; dir: alternate; loop: true; easing: easeInOutSine"
-        ></a-cone>
+          animation__bleu_color="property: material.color; to: #B0C6FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+          animation__origine_color="property: material.color; to: #FFE9B0; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+          animation__bleu_emissive="property: material.emissive; to: #7FACFF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+          animation__origine_emissive="property: material.emissive; to: #FFD27F; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+        >
+          <a-entity mixin="zone-salle" position="-2 -1.2 0.75"></a-entity>
+        </a-cone>
         <a-entity
           position="0 2.6 0"
           rotation="-90 0 0"
           light="type: spot; color: #FFE2A8; intensity: 3; angle: 55; penumbra: 0.5; distance: 6; decay: 1"
           animation="property: light.intensity; from: 3; to: 0.3; dur: 700; dir: alternate; loop: true; easing: easeInOutSine"
-        ></a-entity>
+          animation__bleu_color="property: light.color; to: #A8C5FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+          animation__origine_color="property: light.color; to: #FFE2A8; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+        >
+          <a-entity mixin="zone-salle" position="-2 -0.75 -1.1" rotation="90 0 0"></a-entity>
+        </a-entity>
       </a-entity>
       <a-entity position="-2 0 -1.5">
         <a-cylinder
@@ -147,13 +222,23 @@
           open-ended="true"
           material="color: #FFE9B0; emissive: #FFD27F; emissiveIntensity: 0.8; side: double"
           animation="property: material.emissiveIntensity; from: 0.8; to: 0.1; dur: 380; dir: alternate; loop: true; easing: easeInOutSine"
-        ></a-cone>
+          animation__bleu_color="property: material.color; to: #B0C6FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+          animation__origine_color="property: material.color; to: #FFE9B0; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+          animation__bleu_emissive="property: material.emissive; to: #7FACFF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+          animation__origine_emissive="property: material.emissive; to: #FFD27F; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+        >
+          <a-entity mixin="zone-salle" position="2 -1.2 -2.25"></a-entity>
+        </a-cone>
         <a-entity
           position="0 2.6 0"
           rotation="-90 0 0"
           light="type: spot; color: #FFE2A8; intensity: 3; angle: 55; penumbra: 0.5; distance: 6; decay: 1"
           animation="property: light.intensity; from: 3; to: 0.3; dur: 380; dir: alternate; loop: true; easing: easeInOutSine"
-        ></a-entity>
+          animation__bleu_color="property: light.color; to: #A8C5FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+          animation__origine_color="property: light.color; to: #FFE2A8; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+        >
+          <a-entity mixin="zone-salle" position="2 2.25 -1.1" rotation="90 0 0"></a-entity>
+        </a-entity>
       </a-entity>
       <a-entity position="2 0 -1.5">
         <a-cylinder
@@ -170,13 +255,23 @@
           open-ended="true"
           material="color: #FFE9B0; emissive: #FFD27F; emissiveIntensity: 0.8; side: double"
           animation="property: material.emissiveIntensity; from: 0.8; to: 0.1; dur: 620; dir: alternate; loop: true; easing: easeInOutSine"
-        ></a-cone>
+          animation__bleu_color="property: material.color; to: #B0C6FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+          animation__origine_color="property: material.color; to: #FFE9B0; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+          animation__bleu_emissive="property: material.emissive; to: #7FACFF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+          animation__origine_emissive="property: material.emissive; to: #FFD27F; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+        >
+          <a-entity mixin="zone-salle" position="-2 -1.2 -2.25"></a-entity>
+        </a-cone>
         <a-entity
           position="0 2.6 0"
           rotation="-90 0 0"
           light="type: spot; color: #FFE2A8; intensity: 3; angle: 55; penumbra: 0.5; distance: 6; decay: 1"
           animation="property: light.intensity; from: 3; to: 0.3; dur: 620; dir: alternate; loop: true; easing: easeInOutSine"
-        ></a-entity>
+          animation__bleu_color="property: light.color; to: #A8C5FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+          animation__origine_color="property: light.color; to: #FFE2A8; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+        >
+          <a-entity mixin="zone-salle" position="-2 2.25 -1.1" rotation="90 0 0"></a-entity>
+        </a-entity>
       </a-entity>
 
       <!-- Bureau prof -->
@@ -195,12 +290,22 @@
             width="39.5"
             height="22"
             material="color: #9FD4FF; emissive: #6FB8FF; emissiveIntensity: 1; shader: standard"
-          ></a-plane>
+            animation__bleu_color="property: material.color; to: #FFCA9F; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+            animation__origine_color="property: material.color; to: #9FD4FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+            animation__bleu_emissive="property: material.emissive; to: #FFB66F; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+            animation__origine_emissive="property: material.emissive; to: #6FB8FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+          >
+            <a-entity mixin="zone-salle" position="11.0065 34.0194 -333.5542" scale="84.246 84.246 84.246"></a-entity>
+          </a-plane>
           <a-entity
             position="0 19.76 25"
             light="type: point; color: #8CC8FF; intensity: 1; distance: 1.5; decay: 1"
             sound="src: #neon-buzz; autoplay: true; loop: true; positional: true; volume: 1.5; refDistance: 1.5; rolloffFactor: 0.9"
-          ></a-entity>
+            animation__bleu_color="property: light.color; to: #FFC38C; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+            animation__origine_color="property: light.color; to: #8CC8FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+          >
+            <a-entity mixin="zone-salle" position="11.0065 34.0194 -357.2342" scale="84.246 84.246 84.246"></a-entity>
+          </a-entity>
         </a-gltf-model>
       </a-entity>
       <a-entity position="0 0 -8.5" rotation="0 0 0" scale="0.069 0.069 0.069">
@@ -311,12 +416,22 @@
             width="39.5"
             height="22"
             material="color: #9FD4FF; emissive: #6FB8FF; emissiveIntensity: 1; shader: standard"
-          ></a-plane>
+            animation__bleu_color="property: material.color; to: #FFCA9F; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+            animation__origine_color="property: material.color; to: #9FD4FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+            animation__bleu_emissive="property: material.emissive; to: #FFB66F; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+            animation__origine_emissive="property: material.emissive; to: #6FB8FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+          >
+            <a-entity mixin="zone-salle" position="230.0461 34.0194 -13.4194" scale="84.246 84.246 84.246"></a-entity>
+          </a-plane>
           <a-entity
             position="0 19.76 25"
             light="type: point; color: #8CC8FF; intensity: 1; distance: 1.5; decay: 1"
             sound="src: #neon-buzz; autoplay: true; loop: true; positional: true; volume: 1.5; refDistance: 1.5; rolloffFactor: 0.9"
-          ></a-entity>
+            animation__bleu_color="property: light.color; to: #FFC38C; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+            animation__origine_color="property: light.color; to: #8CC8FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+          >
+            <a-entity mixin="zone-salle" position="230.0461 34.0194 -37.0994" scale="84.246 84.246 84.246"></a-entity>
+          </a-entity>
         </a-gltf-model>
       </a-entity>
       <a-entity
@@ -456,12 +571,22 @@
             width="39.5"
             height="22"
             material="color: #9FD4FF; emissive: #6FB8FF; emissiveIntensity: 1; shader: standard"
-          ></a-plane>
+            animation__bleu_color="property: material.color; to: #FFCA9F; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+            animation__origine_color="property: material.color; to: #9FD4FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+            animation__bleu_emissive="property: material.emissive; to: #FFB66F; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+            animation__origine_emissive="property: material.emissive; to: #6FB8FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+          >
+            <a-entity mixin="zone-salle" position="-208.0331 34.0194 -181.9114" scale="84.246 84.246 84.246"></a-entity>
+          </a-plane>
           <a-entity
             position="0 19.76 25"
             light="type: point; color: #8CC8FF; intensity: 1; distance: 1.5; decay: 1"
             sound="src: #neon-buzz; autoplay: true; loop: true; positional: true; volume: 1.5; refDistance: 1.5; rolloffFactor: 0.9"
-          ></a-entity>
+            animation__bleu_color="property: light.color; to: #FFC38C; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+            animation__origine_color="property: light.color; to: #8CC8FF; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
+          >
+            <a-entity mixin="zone-salle" position="-208.0331 34.0194 -205.5914" scale="84.246 84.246 84.246"></a-entity>
+          </a-entity>
         </a-gltf-model>
       </a-entity>
       <a-entity
@@ -477,100 +602,145 @@
 
       <!-- Mur droit -->
       <a-box
+        animation__bleu_color="property: material.color; to: #003D59; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+        animation__origine_color="property: material.color; to: #591C00; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
         width="0.2"
         height="3"
         depth="11.9"
         position="4.1 1.5 -3.75"
         color="#591C00"
-      ></a-box>
+      >
+        <a-entity mixin="zone-salle" position="-4.1 0 0"></a-entity>
+      </a-box>
 
       <!-- Mur gauche -->
       <a-box
+        animation__bleu_color="property: material.color; to: #003D59; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+        animation__origine_color="property: material.color; to: #591C00; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
         width="0.2"
         height="3"
         depth="11.9"
         position="-4.1 1.5 -3.75"
         color="#591C00"
-      ></a-box>
+      >
+        <a-entity mixin="zone-salle" position="4.1 0 0"></a-entity>
+      </a-box>
 
       <!-- Mur du fond avec une porte -->
       <a-box
+        animation__bleu_color="property: material.color; to: #003D59; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+        animation__origine_color="property: material.color; to: #591C00; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
         width="0.7"
         height="3"
         depth="0.2"
         position="-3.85 1.5 -9.6"
         color="#591C00"
-      ></a-box>
+      >
+        <a-entity mixin="zone-salle" position="3.85 0 5.85"></a-entity>
+      </a-box>
 
       <a-box
+        animation__bleu_color="property: material.color; to: #003D59; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+        animation__origine_color="property: material.color; to: #591C00; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
         width="6.7"
         height="3"
         depth="0.2"
         position="0.85 1.5 -9.6"
         color="#591C00"
-      ></a-box>
+      >
+        <a-entity mixin="zone-salle" position="-0.85 0 5.85"></a-entity>
+      </a-box>
 
       <!-- Au-dessus de la porte -->
       <a-box
+        animation__bleu_color="property: material.color; to: #003D59; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+        animation__origine_color="property: material.color; to: #591C00; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
         width="1"
         height="0.9"
         depth="0.2"
         position="-3 2.55 -9.6"
         color="#591C00"
-      ></a-box>
+      >
+        <a-entity mixin="zone-salle" position="3 -1.05 5.85"></a-entity>
+      </a-box>
+
 
       <!-- Plafond -->
       <a-box
+        animation__bleu_color="property: material.color; to: #003D59; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+        animation__origine_color="property: material.color; to: #591C00; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
         width="8.4"
         height="0.2"
         depth="11.9"
         position="0 3.1 -3.75"
         color="#591C00"
-      ></a-box>
+      >
+        <a-entity mixin="zone-salle" position="0 -1.6 0"></a-entity>
+      </a-box>
 
       <!-- Mur de devant avec une fenêtre-->
       <a-box
+        animation__bleu_color="property: material.color; to: #003D59; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+        animation__origine_color="property: material.color; to: #591C00; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
         width="3.45"
         height="3"
         depth="0.2"
         position="2.475 1.5 2.1"
         color="#591C00"
-      ></a-box>
+      >
+        <a-entity mixin="zone-salle" position="-2.475 0 -5.85"></a-entity>
+      </a-box>
 
       <a-box
+        animation__bleu_color="property: material.color; to: #003D59; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+        animation__origine_color="property: material.color; to: #591C00; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
         width="3.45"
         height="3"
         depth="0.2"
         position="-2.475 1.5 2.1"
         color="#591C00"
-      ></a-box>
+      >
+        <a-entity mixin="zone-salle" position="2.475 0 -5.85"></a-entity>
+      </a-box>
 
       <!-- Sous la fenêtre -->
       <a-box
+        animation__bleu_color="property: material.color; to: #003D59; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+        animation__origine_color="property: material.color; to: #591C00; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
         width="1.5"
         height="1.1"
         depth="0.2"
         position="0 0.55 2.1"
         color="#591C00"
-      ></a-box>
+      >
+        <a-entity mixin="zone-salle" position="0 0.95 -5.85"></a-entity>
+      </a-box>
 
       <!-- Au-dessus de la fenêtre -->
       <a-box
+        animation__bleu_color="property: material.color; to: #003D59; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+        animation__origine_color="property: material.color; to: #591C00; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
         width="1.5"
         height="0.9"
         depth="0.2"
         position="0 2.55 2.1"
         color="#591C00"
-      ></a-box>
+      >
+        <a-entity mixin="zone-salle" position="0 -1.05 -5.85"></a-entity>
+      </a-box>
 
       <!-- Sol -->
       <a-plane
+        animation__bleu_color="property: material.color; to: #003D59; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionended"
+        animation__origine_color="property: material.color; to: #591C00; dur: 1500; easing: easeInOutSine; type: color; startEvents: obbcollisionstarted"
         position="0 0 -15"
         rotation="-90 0 0"
         width="100"
         height="100"
         color="#591C00"
-      ></a-plane>
+      >
+        <a-entity mixin="zone-salle" position="0 -11.25 1.5" rotation="90 0 0"></a-entity>
+      </a-plane>
     </a-scene>
   </body>
 </html>
